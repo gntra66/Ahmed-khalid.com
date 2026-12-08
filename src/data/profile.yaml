@@ -1,0 +1,343 @@
+# ============================================================
+#  ملف بيانات الصفحة الشخصية
+#  لتحديث الصفحة عدّل النصوص هنا فقط، ولا حاجة لتعديل أي ملف آخر.
+#
+#  قواعد بسيطة:
+#   1) ar = النص العربي، en = النص الإنجليزي.
+#   2) ضع كل نص بين علامتي اقتباس " " كما هو مكتوب.
+#   3) حافظ على المسافات في بداية كل سطر (لا تستخدم Tab).
+#   4) السطر الذي يبدأ بـ # هو تعليق ولا يظهر في الموقع.
+# ============================================================
+
+# ---------- التواصل ----------
+contact:
+  email: "alhllwe@proton.me"
+  linkedin: "https://www.linkedin.com/in/ahmed-khalid-abdalrhaim-14772564/"
+
+# ---------- الرأس والتعريف ----------
+name:
+  ar: "أحمد خالد عبدالله عبدالرحيم"
+  en: "Ahmed Khalid Abdalla Abdalrahim"
+role:
+  ar: "مهندس أول لأنظمة الاتصالات وإشارات السكك الحديدية"
+  en: "Senior Telecom & Railway Signalling Engineer"
+location:
+  ar: "جدة، المملكة العربية السعودية"
+  en: "Jeddah, Saudi Arabia"
+
+# الشارة الذهبية تحت المسمى الوظيفي. احذف الجزء كله إن لم ترد إظهارها.
+availability:
+  ar: "متاح لخدمات مراجعة المشاريع والاستشارات التقنية"
+  en: "Available for project review and technical consulting"
+
+# الفقرة التعريفية في أعلى الصفحة
+summary:
+  ar: "مهندس أنظمة سكك حديدية واتصالات بخبرة تتجاوز 13 عاماً، منها أكثر من 6 سنوات في دعم التشغيل والصيانة على قطار الحرمين السريع. أعمل على أنظمة الإشارات والاتصالات، وERTMS/ETCS المستوى الثاني، وتحليل الأعطال، ودعم الاختبار والتشغيل التجريبي، في بيئة تشغيل آمنة على مدار الساعة."
+  en: "Railway systems and telecommunications engineer with 13+ years of experience, including 6+ years supporting operations and maintenance on the Haramain High-Speed Railway. I work on signalling and telecom systems, ERTMS/ETCS Level 2, fault analysis, and testing and commissioning support in 24/7 safety-critical operations."
+
+# ---------- الأرقام الثلاثة تحت الفقرة ----------
+stats:
+  - value: "13+"
+    label:
+      ar: "سنة خبرة هندسية"
+      en: "years of engineering experience"
+  - value: "6+"
+    label:
+      ar: "سنوات على قطار الحرمين"
+      en: "years on the Haramain HSR"
+  - value: "99%+"
+    label:
+      ar: "توافر الأنظمة وفق التقارير"
+      en: "reported system availability"
+
+# ---------- نبذة عني ----------
+about:
+  ar: "خبرة في أنظمة الإشارات والاتصالات للسكك الحديدية، تشمل تحليل الأعطال وأسبابها الجذرية، والصيانة الوقائية والتصحيحية، ودعم الاختبار والتشغيل التجريبي، والتكامل بين الأنظمة، والامتثال لمتطلبات RAMS والجودة، والتنسيق مع فرق التشغيل والصيانة والمقاولين وأصحاب المصلحة."
+  en: "Experience in railway signalling and telecom systems, including fault diagnosis and root-cause analysis, preventive and corrective maintenance, testing and commissioning support, system integration, RAMS and quality compliance, and coordination with O&M teams, contractors and stakeholders."
+
+# ---------- التعليم ----------
+education:
+  - title:
+      ar: "بكالوريوس هندسة الاتصالات — 2010"
+      en: "BSc, Telecommunications Engineering — 2010"
+    place:
+      ar: "Future University، السودان"
+      en: "Future University, Sudan"
+  - title:
+      ar: "دبلوم اتصالات — 2010"
+      en: "Diploma, Telecommunications — 2010"
+    place:
+      ar: "SUDACAD Academy، السودان"
+      en: "SUDACAD Academy, Sudan"
+
+# ---------- الشهادات والتدريب والتقدير ----------
+certifications:
+  - title:
+      ar: "جائزة أفضل ممارسة EHS لعام 2023"
+      en: "EHS Award for Best EHS Practice, 2023"
+    org:
+      ar: "Siemens Rail Automation"
+      en: "Siemens Rail Automation"
+  - title:
+      ar: "تدريب السلامة والصحة المهنية للسكك الحديدية"
+      en: "Railway Safety & HSE Training"
+    org:
+      ar: "Siemens Automation"
+      en: "Siemens Automation"
+  - title:
+      ar: "مسؤول إطفاء (Fire Marshal)"
+      en: "Fire Marshal"
+    org:
+      ar: "Siemens Automation (Alpha Academy)"
+      en: "Siemens Automation (Alpha Academy)"
+  - title:
+      ar: "الإسعافات الأولية (Heart Saver)"
+      en: "Heart Saver First Aid"
+    org:
+      ar: "الجمعية السعودية للقلب"
+      en: "Saudi Heart Association"
+  - title:
+      ar: "شهادة Microsoft Active Directory 2008"
+      en: "Microsoft Active Directory 2008"
+    org:
+      ar: "Zoom Institute of Technology، الهند"
+      en: "Zoom Institute of Technology, India"
+
+# ---------- العضويات (تظهر كما هي) ----------
+memberships:
+  - "IRSE"
+  - "SMRP"
+  - "LPCI"
+  - "SEC"
+
+# ---------- اللغات ----------
+languages:
+  - name:
+      ar: "العربية"
+      en: "Arabic"
+    level:
+      ar: "اللغة الأم"
+      en: "Native"
+  - name:
+      ar: "الإنجليزية"
+      en: "English"
+    level:
+      ar: "متقدم"
+      en: "Advanced"
+
+# ---------- الخدمات ----------
+services_intro:
+  ar: "أنا مستعد لتقديم خدمات مراجعة فنية لمشاريع السكك الحديدية واستشارات تقنية في أنظمة الإشارات والاتصالات."
+  en: "I am available to provide technical review services for railway projects and technical consulting on signalling and telecom systems."
+services_note:
+  ar: "نطاق كل مهمة وشروطها يُتفق عليها مسبقاً. للاستفسار أو طلب عرض، تواصل معي من قسم التواصل أدناه."
+  en: "The scope and terms of each engagement are agreed in advance. To enquire or request a proposal, get in touch via the contact section below."
+services:
+  - title:
+      ar: "مراجعة مشاريع السكك الحديدية"
+      en: "Railway project review"
+    text:
+      ar: "مراجعة فنية لأنظمة الإشارات والاتصالات، ومراجعة الواجهات بينها وبين SCADA ومركز التحكم (OCC)، ومراجعة جاهزية الاختبار والتشغيل التجريبي ووثائق الاختبار (FAT/SAT)."
+      en: "Technical review of signalling and telecom systems, the interfaces with SCADA and the OCC, and readiness of testing and commissioning, including test documentation (FAT/SAT)."
+  - title:
+      ar: "الصيانة والموثوقية"
+      en: "Maintenance & reliability"
+    text:
+      ar: "مراجعة نهج الصيانة الوقائية والتصحيحية، وتحليل الأعطال وأسبابها الجذرية، وتحسين زمن الإصلاح (MTTR) والتوافر، ومراجعة سجلات الصيانة وتقارير الأعطال."
+      en: "Review of preventive and corrective maintenance approach, fault and root-cause analysis, MTTR and availability improvement, and review of maintenance records and fault reports."
+  - title:
+      ar: "الجودة والسلامة وRAMS"
+      en: "Quality, safety & RAMS"
+    text:
+      ar: "دعم الامتثال لمتطلبات RAMS والجودة والسلامة، ومتابعة تقارير عدم المطابقة (NCR) والإجراءات التصحيحية، والفحوص والتدقيقات."
+      en: "Support for RAMS, quality and safety compliance, NCR tracking and corrective actions, inspections and audits."
+  - title:
+      ar: "استشارات تقنية"
+      en: "Technical consulting"
+    text:
+      ar: "استشارات في ERTMS/ETCS المستوى الثاني، وSiemens MKII، وF2500 RBC، وعدّادات المحاور، وGSM-R وTETRA، وفي تنسيق الواجهات بين التخصصات."
+      en: "Advice on ERTMS/ETCS Level 2, Siemens MKII, F2500 RBC, axle counters, GSM-R and TETRA, and on interface coordination between disciplines."
+
+# ---------- المشروع البارز ----------
+featured:
+  title:
+    ar: "قطار الحرمين السريع"
+    en: "Haramain High-Speed Railway"
+  text:
+    ar: "خط السكك الحديدية فائق السرعة الذي يربط مكة المكرمة بالمدينة المنورة مروراً بجدة. أعمل منذ مارس 2020 على دعم تشغيل وصيانة أنظمة الإشارات والاتصالات، وأعمل على ERTMS/ETCS المستوى الثاني وتكامل الأنظمة ودعم الموثوقية. ساهمت في خفض زمن توقف أنظمة الإشارات بنسبة 62%، وفي تحسين زمن الاستجابة للأعطال بنسبة 35%."
+    en: "The high-speed rail line connecting Makkah and Madinah via Jeddah. Since March 2020 I have supported operations and maintenance of its signalling and telecom systems, working on ERTMS/ETCS Level 2, system integration and reliability support. I contributed to a 62% reduction in signalling system downtime and a 35% improvement in fault response time."
+  chips:
+    - "ERTMS/ETCS Level 2"
+    - "Siemens MKII"
+    - "F2500 RBC"
+    - "GSM-R"
+    - "Axle counters"
+    - "Track circuits"
+    - "Point machines"
+
+# ---------- الخبرة المهنية ----------
+# لإضافة وظيفة جديدة: انسخ كتلة وظيفة كاملة (من "- period" إلى آخر نقطة) والصقها أعلى القائمة.
+experience:
+  - period:
+      ar: "مارس 2020 – الآن"
+      en: "March 2020 – Present"
+    title:
+      ar: "مهندس أول لأنظمة الاتصالات وإشارات السكك الحديدية"
+      en: "Senior Telecom & Railway Signalling Engineer"
+    org:
+      ar: "Xrailgroup Saudi Maintenance Company — قطار الحرمين السريع، السعودية"
+      en: "Xrailgroup Saudi Maintenance Company — Haramain High-Speed Railway, Saudi Arabia"
+    bullets:
+      - ar: "دعم التشغيل والصيانة على مدار الساعة لأنظمة الإشارات والاتصالات في قطار الحرمين السريع."
+        en: "Support 24/7 operations and maintenance of railway signalling and telecommunications systems on the Haramain High-Speed Railway."
+      - ar: "متابعة أداء الأنظمة والحوادث التشغيلية، والمساهمة في توافر للأنظمة يتجاوز 99% وفق التقارير."
+        en: "Monitor system performance and operational incidents, contributing to reported system availability above 99%."
+      - ar: "المساهمة في خفض زمن توقف أنظمة الإشارات بنسبة 62% عبر تحسينات الصيانة ومنع الأعطال."
+        en: "Contributed to a 62% reduction in signalling system downtime through maintenance and fault-prevention improvements."
+      - ar: "المساهمة في تحسين زمن الاستجابة للأعطال بنسبة 35% وخفض متوسط زمن الإصلاح (MTTR) عبر تحسين آليات العمل والتنسيق."
+        en: "Helped improve fault response time by 35% and reduce mean time to repair (MTTR) through improved workflows and coordination."
+      - ar: "تشخيص أعطال الإشارات والاتصالات والتحقيق فيها باستخدام سجلات التشخيص والسجلات الفنية وتحليل الأسباب الجذرية لدعم استعادة الخدمة في الوقت المناسب."
+        en: "Troubleshoot and investigate signalling and telecom faults using diagnostic logs, technical records, and root-cause analysis to support timely restoration."
+      - ar: "العمل على ERTMS/ETCS المستوى الثاني، وتعشيق Siemens MKII، وF2500 RBC، وعدّادات المحاور، ودوائر السكة، وماكينات المحولات، والواجهات المرتبطة بها."
+        en: "Work with ERTMS/ETCS Level 2, Siemens MKII interlocking, F2500 RBC, axle counters, track circuits, point machines, and associated railway interfaces."
+      - ar: "التنسيق بين الواجهات الفنية لأنظمة الإشارات والاتصالات وSCADA ومركز التحكم (OCC) وفرق التشغيل والصيانة والمقاولين وأصحاب المصلحة."
+        en: "Coordinate technical interfaces among signalling, telecommunications, SCADA, OCC, O&M teams, contractors, and project stakeholders."
+      - ar: "المشاركة في اختبارات القبول الموقعي (SAT) واختبارات التكامل والتحقق الوظيفي والتحقق من أداء الأنظمة."
+        en: "Participate in Site Acceptance Testing (SAT), integration testing, functional validation, and system performance verification activities."
+      - ar: "متابعة تقارير عدم المطابقة (NCR) والإجراءات التصحيحية، ودعم الامتثال للمتطلبات الفنية ومتطلبات الجودة والسلامة وRAMS."
+        en: "Track non-conformance reports (NCRs), follow corrective actions, and support compliance with technical, quality, safety, and RAMS requirements."
+      - ar: "مراجعة سجلات الصيانة وتقارير الأعطال، ودعم التحقق من الصيانة الوقائية والتصحيحية والفحوص والتدقيقات والتقارير الفنية."
+        en: "Review maintenance records and fault reports; support preventive and corrective maintenance validation, inspections, audits, and technical reporting."
+  - period:
+      ar: "يوليو 2019 – أكتوبر 2019"
+      en: "July 2019 – October 2019"
+    title:
+      ar: "مهندس اتصالات ومفتش مواقع"
+      en: "Telecom & Site Inspection Engineer"
+    org:
+      ar: "Fast Planets Company، السعودية"
+      en: "Fast Planets Company, Saudi Arabia"
+    bullets:
+      - ar: "دعم أعمال التركيب والاختبار والتشغيل لمشاريع الاتصالات الخاصة بـ Huawei/Zain في السعودية."
+        en: "Supported telecommunications installation, testing, and commissioning activities for Huawei/Zain KSA projects."
+      - ar: "إجراء فحوص موقعية ومطابقة الأعمال للمتطلبات الفنية ومعايير السلامة المعمول بها."
+        en: "Performed site inspections and checked work against technical requirements and applicable safety standards."
+      - ar: "المساعدة في تشخيص أعطال شبكات الاتصالات والتحقق من أداء الأنظمة."
+        en: "Assisted with telecom network troubleshooting and system performance validation."
+  - period:
+      ar: "مارس 2013 – سبتمبر 2018"
+      en: "March 2013 – September 2018"
+    title:
+      ar: "مهندس اتصالات"
+      en: "Telecommunications Engineer"
+    org:
+      ar: "STC EBU-909، السعودية"
+      en: "STC EBU-909, Saudi Arabia"
+    bullets:
+      - ar: "مراقبة وصيانة شبكات PSTN وVoF للاتصالات باستخدام أدوات المراقبة NOC/ENOC."
+        en: "Monitored and maintained PSTN and VoF telecommunications networks using NOC/ENOC monitoring tools."
+      - ar: "دعم عملاء حكوميين مهمين (VIP) عبر التحقيق في الأعطال وتحليل الأسباب الجذرية وتنفيذ الإجراءات التصحيحية."
+        en: "Supported VIP government clients through fault investigation, root-cause analysis, and corrective action implementation."
+      - ar: "متابعة أداء الخدمات وتوافرها لدعم خدمات اتصالات موثوقة للمؤسسات."
+        en: "Monitored service performance and availability to support reliable enterprise telecommunications services."
+
+# ---------- الكفاءات الأساسية ----------
+# كل مجموعة لها عنوان وقائمة كلمات تظهر كشارات.
+skills:
+  - title:
+      ar: "أنظمة السكك الحديدية"
+      en: "Railway Systems"
+    chips:
+      - "High-speed railway O&M"
+      - "Railway signalling"
+      - "Railway telecommunications"
+      - "Safety-critical systems"
+  - title:
+      ar: "الإشارات والتحكم بالقطارات"
+      en: "Signalling & Train Control"
+    chips:
+      - "ERTMS/ETCS Level 2"
+      - "Siemens MKII interlocking"
+      - "F2500 RBC"
+      - "Train detection"
+      - "Axle counters"
+      - "Track circuits"
+      - "Point machines"
+  - title:
+      ar: "الاتصالات"
+      en: "Telecommunications"
+    chips:
+      - "GSM-R"
+      - "TETRA"
+      - "Data networks"
+      - "PSTN"
+      - "NOC/ENOC monitoring"
+      - "Telecom infrastructure"
+  - title:
+      ar: "التكامل والواجهات"
+      en: "Systems Integration & Interfaces"
+    chips:
+      - "Signalling / telecom / SCADA / OCC interfaces"
+      - "Multidisciplinary coordination"
+      - "Interface issue resolution"
+      - "Integration testing support"
+  - title:
+      ar: "دعم الاختبار والتشغيل التجريبي"
+      en: "Testing & Commissioning Support"
+    chips:
+      - "FAT/SAT support"
+      - "Functional validation"
+      - "Performance verification"
+      - "Testing documentation"
+      - "System readiness checks"
+  - title:
+      ar: "الصيانة والموثوقية"
+      en: "Maintenance & Reliability"
+    chips:
+      - "Preventive & corrective maintenance"
+      - "Fault diagnosis"
+      - "Diagnostic log review"
+      - "Root-cause analysis"
+      - "Incident response"
+      - "MTTR improvement"
+  - title:
+      ar: "السلامة والجودة وRAMS"
+      en: "Safety, Quality & RAMS"
+    chips:
+      - "RAMS principles"
+      - "EN 50126 / 50129 / 50716 (working knowledge)"
+      - "SIL awareness"
+      - "NCR tracking"
+      - "Corrective actions"
+      - "Inspections & audits"
+      - "HSE compliance"
+  - title:
+      ar: "التشغيل والأداء"
+      en: "Operations & Performance"
+    chips:
+      - "24/7 operational support"
+      - "Availability & KPI monitoring"
+      - "Maintenance records"
+      - "CMMS"
+      - "Technical reporting"
+      - "Asset reliability"
+  - title:
+      ar: "الأدوات والمهارات الرقمية"
+      en: "Tools & Digital Skills"
+    chips:
+      - "SCADA platforms"
+      - "CMMS"
+      - "Unix/Linux"
+      - "Bash/Shell scripting"
+      - "Python fundamentals"
+      - "MariaDB / SQL"
+      - "Active Directory"
+  - title:
+      ar: "التنسيق"
+      en: "Coordination"
+    chips:
+      - "Contractor & vendor coordination"
+      - "Stakeholder communication"
+      - "O&M collaboration"
+      - "Technical escalation"
+      - "Quality assurance"

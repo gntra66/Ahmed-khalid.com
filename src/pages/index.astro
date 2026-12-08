@@ -1,0 +1,260 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import yaml from 'js-yaml';
+
+const d: any = yaml.load(fs.readFileSync(path.join(process.cwd(), 'src/data/profile.yaml'), 'utf8'));
+
+const esc = (s: string) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+// يعزل كل مقطع لاتيني داخل النص العربي حتى لا يختلط ترتيب الكلمات
+const LAT = /[A-Za-z][A-Za-z0-9/.+\-]*(?:\s+[A-Za-z0-9][A-Za-z0-9/.+\-]*)*/g;
+const iso = (s: string) => esc(s).replace(LAT, (m) => `<bdi dir="ltr">${m}</bdi>`);
+// نص بلغتين: يظهر أحدهما حسب لغة الصفحة
+const T = (p: { ar: string; en: string }) =>
+  `<span data-l="ar">${iso(p.ar)}</span><span data-l="en">${esc(p.en)}</span>`;
+const chip = (c: string) => `<span class="chip" dir="ltr">${esc(c)}</span>`;
+
+const [mailUser, mailDomain] = String(d.contact.email).split('@');
+
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: d.name.en,
+  jobTitle: d.role.en,
+  address: { '@type': 'PostalAddress', addressLocality: 'Jeddah', addressCountry: 'SA' },
+  sameAs: [d.contact.linkedin],
+};
+---
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{d.name.ar} | {d.role.ar}</title>
+<meta name="description" content={`${d.name.ar}: ${d.role.ar}. ${d.name.en}, ${d.role.en}.`}>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1220'/%3E%3Ctext x='32' y='43' font-size='28' text-anchor='middle' fill='%23f5b84a' font-family='sans-serif' font-weight='bold'%3EAK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<script type="application/ld+json" is:inline set:html={JSON.stringify(ld)} />
+<style is:global>
+:root{--bg:#0b1220;--card:#131c2e;--line:#22304a;--txt:#e8eefc;--mut:#9fb0cf;--acc:#f5b84a;--acc2:#3b82f6}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--txt);line-height:1.8}
+a{color:inherit;text-decoration:none}
+html[lang="ar"] [data-l="en"],html[lang="en"] [data-l="ar"]{display:none!important}
+.wrap{max-width:1000px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:0;background:rgba(11,18,32,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:10}
+nav{display:flex;align-items:center;justify-content:space-between;height:60px;gap:10px}
+.logo{font-weight:800;font-size:1.2rem}
+.logo span{color:var(--acc)}
+nav ul{display:flex;gap:16px;list-style:none;font-size:.92rem;color:var(--mut)}
+nav ul a:hover{color:var(--acc)}
+@media(max-width:760px){nav ul li:nth-child(n+4){display:none}}
+@media(max-width:430px){nav ul{display:none}}
+#lang{background:transparent;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:4px 12px;font-family:inherit;font-weight:600;cursor:pointer}
+#lang:hover{border-color:var(--acc);color:var(--acc)}
+.hero{padding:64px 0 36px;text-align:center}
+.avatar{width:96px;height:96px;border-radius:50%;margin:0 auto 18px;display:grid;place-items:center;background:linear-gradient(135deg,var(--acc),#e0732b);color:#2a1a00;font-weight:800;font-size:2rem}
+.hero h1{font-size:clamp(1.6rem,6vw,2.6rem);font-weight:800;line-height:1.4}
+.role{color:var(--acc);font-weight:600;margin:6px 0 4px}
+.loc{color:var(--mut);font-size:.92rem;margin-bottom:12px}
+.hero p.sum{color:var(--mut);max-width:680px;margin:0 auto 20px}
+.open{display:inline-block;background:#2a210f;border:1px solid #5a4516;color:#fcd38a;border-radius:99px;padding:3px 16px;font-size:.88rem;margin-bottom:20px}
+.btn{display:inline-block;padding:12px 26px;border-radius:10px;font-weight:600;background:var(--acc);color:#2a1a00;margin:4px;border:0;font-family:inherit;font-size:1rem;cursor:pointer}
+.btn.alt{background:transparent;border:1px solid var(--line);color:var(--txt)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:30px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 8px}
+.stat b{display:block;font-size:1.4rem;color:var(--acc)}
+.stat span{color:var(--mut);font-size:.82rem;line-height:1.5;display:block}
+section{padding:36px 0}
+h2{font-size:1.5rem}
+h2::after{content:"";display:block;width:44px;height:3px;background:var(--acc);border-radius:3px;margin-top:6px}
+.sub{color:var(--mut);margin:10px 0 22px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0}
+.card:hover{border-color:var(--acc)}
+.card h3{font-size:1.08rem;margin:0 0 6px}
+.card p{color:var(--mut);font-size:.93rem}
+.svc p{color:var(--txt);opacity:.82}
+.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:640px){.two{grid-template-columns:1fr}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chip{background:#2a210f;color:#fcd38a;border:1px solid var(--line);padding:2px 12px;border-radius:99px;font-size:.84rem;line-height:1.7}
+.feat{background:linear-gradient(135deg,#2a210f,#10223f);border:1px solid var(--line);border-radius:18px;padding:26px}
+.feat h3{font-size:1.3rem;margin-bottom:6px}
+.feat p{color:var(--mut)}
+.tl{border-inline-start:2px solid var(--line);padding-inline-start:20px;display:grid;gap:26px}
+.tl .it{position:relative;min-width:0}
+.tl .it::before{content:"";position:absolute;inset-inline-start:-27px;top:9px;width:12px;height:12px;border-radius:50%;background:var(--acc)}
+.tl .yr{color:var(--acc);font-weight:600;font-size:.9rem}
+.tl h3{font-size:1.08rem}
+.org{color:var(--mut);font-size:.9rem;margin-bottom:6px}
+.bul{list-style:none;display:grid;gap:5px}
+.bul li{position:relative;padding-inline-start:18px;color:var(--mut);font-size:.92rem}
+.bul li::before{content:"";position:absolute;inset-inline-start:2px;top:.78em;width:6px;height:6px;border-radius:50%;background:var(--acc)}
+.list{list-style:none;display:grid;gap:8px}
+.list li{color:var(--mut);font-size:.93rem}
+.list b{color:var(--txt);font-weight:600}
+.note{margin-top:18px;color:var(--mut);font-size:.88rem}
+.contact{text-align:center}
+.contact h2::after{margin-inline:auto}
+.mailline{margin:10px auto 6px;min-height:1.8em;direction:ltr;font-weight:600;color:var(--acc);word-break:break-all}
+footer{border-top:1px solid var(--line);padding:26px 0;text-align:center;color:var(--mut);font-size:.88rem;margin-top:30px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <nav>
+      <a class="logo" href="#top">Ahmed<span> Khalid</span></a>
+      <ul>
+        <li><a href="#about"><Fragment set:html={T({ ar: 'نبذة', en: 'About' })} /></a></li>
+        <li><a href="#services"><Fragment set:html={T({ ar: 'الخدمات', en: 'Services' })} /></a></li>
+        <li><a href="#haramain"><Fragment set:html={T({ ar: 'قطار الحرمين', en: 'Haramain HSR' })} /></a></li>
+        <li><a href="#exp"><Fragment set:html={T({ ar: 'الخبرة', en: 'Experience' })} /></a></li>
+        <li><a href="#skills"><Fragment set:html={T({ ar: 'المهارات', en: 'Skills' })} /></a></li>
+        <li><a href="#contact"><Fragment set:html={T({ ar: 'تواصل', en: 'Contact' })} /></a></li>
+      </ul>
+      <button id="lang" type="button" aria-label="Language">English</button>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<div class="wrap">
+
+  <div class="hero">
+    <div class="avatar">AK</div>
+    <h1 set:html={T(d.name)} />
+    <div class="role" set:html={T(d.role)} />
+    <div class="loc" set:html={T(d.location)} />
+    {d.availability && <span class="open" set:html={T(d.availability)} />}
+    <p class="sum" set:html={T(d.summary)} />
+    <a class="btn" href="#services"><Fragment set:html={T({ ar: 'خدمات المراجعة والاستشارات', en: 'Review & consulting services' })} /></a>
+    <a class="btn alt" href="#contact"><Fragment set:html={T({ ar: 'تواصل معي', en: 'Get in touch' })} /></a>
+    <div class="stats">
+      {d.stats.map((s: any) => (
+        <div class="stat"><b dir="ltr">{s.value}</b><span set:html={T(s.label)} /></div>
+      ))}
+    </div>
+  </div>
+
+  <section id="about">
+    <h2 set:html={T({ ar: 'نبذة عني', en: 'About me' })} />
+    <p class="sub" set:html={T(d.about)} />
+    <div class="grid">
+      <div class="card"><h3 set:html={T({ ar: 'التعليم', en: 'Education' })} />
+        <ul class="list">
+          {d.education.map((e: any) => (
+            <li><b set:html={T(e.title)} /><br /><Fragment set:html={T(e.place)} /></li>
+          ))}
+        </ul></div>
+      <div class="card"><h3 set:html={T({ ar: 'الشهادات والتدريب والتقدير', en: 'Certifications, training & recognition' })} />
+        <ul class="list">
+          {d.certifications.map((c: any) => (
+            <li><b set:html={T(c.title)} /><br /><Fragment set:html={T(c.org)} /></li>
+          ))}
+        </ul></div>
+      <div class="card"><h3 set:html={T({ ar: 'العضويات واللغات', en: 'Memberships & languages' })} />
+        <div class="chips">{d.memberships.map((m: string) => <Fragment set:html={chip(m)} />)}</div>
+        <ul class="list" style="margin-top:10px">
+          {d.languages.map((l: any) => (
+            <li><b set:html={T(l.name)} /> — <Fragment set:html={T(l.level)} /></li>
+          ))}
+        </ul></div>
+    </div>
+  </section>
+
+  <section id="services">
+    <h2 set:html={T({ ar: 'الخدمات', en: 'Services' })} />
+    <p class="sub" set:html={T(d.services_intro)} />
+    <div class="grid two">
+      {d.services.map((s: any) => (
+        <div class="card svc"><h3 set:html={T(s.title)} /><p set:html={T(s.text)} /></div>
+      ))}
+    </div>
+    <p class="note" set:html={T(d.services_note)} />
+  </section>
+
+  <section id="haramain">
+    <h2 set:html={T({ ar: 'مشروع بارز', en: 'Featured project' })} />
+    <p class="sub" set:html={T({ ar: 'من أهم المشاريع التي عملت عليها.', en: 'One of the key projects I have worked on.' })} />
+    <div class="feat">
+      <h3 set:html={T(d.featured.title)} />
+      <p set:html={T(d.featured.text)} />
+      <div class="chips">{d.featured.chips.map((c: string) => <Fragment set:html={chip(c)} />)}</div>
+    </div>
+  </section>
+
+  <section id="exp">
+    <h2 set:html={T({ ar: 'الخبرة المهنية', en: 'Professional experience' })} />
+    <p class="sub" set:html={T({ ar: 'مسيرة مهنية في الاتصالات وأنظمة الإشارات.', en: 'A career across telecommunications and signalling systems.' })} />
+    <div class="tl">
+      {d.experience.map((j: any) => (
+        <div class="it">
+          <div class="yr" set:html={T(j.period)} />
+          <h3 set:html={T(j.title)} />
+          <div class="org" set:html={T(j.org)} />
+          <ul class="bul">
+            {j.bullets.map((b: any) => <li set:html={T(b)} />)}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2 set:html={T({ ar: 'الكفاءات الأساسية', en: 'Core competencies' })} />
+    <p class="sub" set:html={T({ ar: 'أبرز الأنظمة والمجالات والأدوات التي أعمل بها.', en: 'The main systems, fields and tools I work with.' })} />
+    <div class="grid two">
+      {d.skills.map((g: any) => (
+        <div class="card"><h3 set:html={T(g.title)} /><div class="chips">{g.chips.map((c: string) => <Fragment set:html={chip(c)} />)}</div></div>
+      ))}
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <h2 set:html={T({ ar: 'تواصل معي', en: 'Get in touch' })} />
+    <p class="sub" set:html={T({ ar: 'للتعاون أو طلب مراجعة فنية أو استشارة، راسلني بالبريد أو عبر LinkedIn.', en: 'For collaboration, a technical review or a consultation, email me or connect on LinkedIn.' })} />
+    <div class="mailline" id="mailline" aria-live="polite"></div>
+    <button class="btn" id="showMail" type="button" data-u={mailUser} data-d={mailDomain}><Fragment set:html={T({ ar: 'إظهار البريد الإلكتروني', en: 'Show email address' })} /></button>
+    <a class="btn alt" href={d.contact.linkedin} target="_blank" rel="noopener"><Fragment set:html={T({ ar: 'حسابي على LinkedIn', en: 'My LinkedIn profile' })} /></a>
+  </section>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">© <span id="y"></span> <Fragment set:html={T({ ar: 'أحمد خالد. جميع الحقوق محفوظة.', en: 'Ahmed Khalid. All rights reserved.' })} /></div>
+</footer>
+
+<script is:inline define:vars={{ titles: { ar: `${d.name.ar} | ${d.role.ar}`, en: `${d.name.en} | ${d.role.en}` } }}>
+document.getElementById('y').textContent = new Date().getFullYear();
+function setLang(l) {
+  var r = document.documentElement;
+  r.lang = l; r.dir = l === 'ar' ? 'rtl' : 'ltr';
+  document.title = titles[l];
+  document.getElementById('lang').textContent = l === 'ar' ? 'English' : 'العربية';
+  try { localStorage.setItem('lang', l); } catch (e) {}
+}
+document.getElementById('lang').onclick = function () { setLang(document.documentElement.lang === 'ar' ? 'en' : 'ar'); };
+(function () {
+  var l = 'ar';
+  try { l = localStorage.getItem('lang') || ((navigator.language || '').toLowerCase().indexOf('ar') === 0 ? 'ar' : 'en'); } catch (e) {}
+  setLang(l);
+})();
+/* البريد لا يُكتب في الصفحة مباشرة حتى لا تجمعه برامج الرسائل المزعجة، ويظهر عند الضغط */
+var mb = document.getElementById('showMail');
+mb.onclick = function () {
+  var a = mb.getAttribute('data-u') + '@' + mb.getAttribute('data-d');
+  var box = document.getElementById('mailline');
+  box.innerHTML = '';
+  var link = document.createElement('a');
+  link.href = 'mailto:' + a; link.textContent = a;
+  box.appendChild(link);
+  mb.hidden = true;
+};
+</script>
+</body>
+</html>
